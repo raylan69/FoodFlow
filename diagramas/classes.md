@@ -66,7 +66,3 @@ O usuário pode realizar vários pedidos. Cada pedido possui itens, e cada item 
 
 O diagrama representa o modelo conceitual das classes do FoodFlow. A implementação atual utiliza funções e consultas SQL, não classes independentes para todas essas entidades.
 ```
-
-Depois aperte **Ctrl + S**.
-
-Quando terminar, me diga **“salvo”**.
