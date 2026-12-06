@@ -59,7 +59,7 @@ http://localhost:3000/api-docs
 ## 8. Testes
 A coleção do Postman está disponível em:
 
-`postman/FoodFlow.postman_collection.json`
+`FoodFlow.postman_collection.json`
 
 Importe esse arquivo no Postman para executar as requisições.
 
