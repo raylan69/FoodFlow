@@ -212,6 +212,8 @@ app.get('/api/v1/unidades/2/cardapio', (req, res) => {
  *         description: Usuário não autenticado
  *       404:
  *         description: Produto não encontrado
+ *       402:
+ *         description: Pagamento recusado. Pedido não criado e estoque não alterado.
  *       409:
  *         description: Estoque insuficiente
  *       422:
@@ -301,6 +303,15 @@ app.post('/api/v1/pedidos', auth, (req, res) => {
       0
     ) * 100
   ) / 100;
+
+    const pagamentoRecusado = formaPagamento === 'RECUSADO';
+
+  if (pagamentoRecusado) {
+    return res.status(402).json({
+      error: 'PAGAMENTO_RECUSADO',
+      message: 'Pagamento não aprovado. O pedido não foi criado e o estoque não foi alterado.'
+    });
+  }
 
   const createOrder = db.transaction(() => {
     const insertOrder = db.prepare(`
@@ -430,6 +441,8 @@ function getOrder(id) {
  *       401:
  *         description: Usuário não autenticado
  */
+
+
 app.get('/api/v1/pedidos', auth, (req, res) => {
   const orders = db.prepare(`
     SELECT pedido_id FROM orders ORDER BY pedido_id
